@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>TETRIS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='6' width='4' height='4' fill='%2300e5ff'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ffd500'/%3E%3Crect x='6' y='1' width='4' height='4' fill='%23b968ff'/%3E%3Crect x='11' y='6' width='4' height='4' fill='%23ff4d6d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stars"></div>
+<main id="layout">
+
+  <!-- Left column: hold + stats -->
+  <section class="side left">
+    <div class="panel">
+      <h2>Hold</h2>
+      <canvas id="hold" width="120" height="90"></canvas>
+    </div>
+    <div class="panel stats">
+      <h2>Score</h2>
+      <div class="stat-value" id="score">0</div>
+      <h2>Best</h2>
+      <div class="stat-value small" id="best">0</div>
+      <div class="stat-row">
+        <div><h2>Level</h2><div class="stat-value small" id="level">1</div></div>
+        <div><h2>Lines</h2><div class="stat-value small" id="lines">0</div></div>
+      </div>
+      <h2>Time</h2>
+      <div class="stat-value small" id="time">0:00</div>
+    </div>
+    <div class="panel keys">
+      <h2>Keys</h2>
+      <table>
+        <tr><td>←&nbsp;→</td><td>move</td></tr>
+        <tr><td>↓</td><td>soft drop</td></tr>
+        <tr><td>space</td><td>hard drop</td></tr>
+        <tr><td>↑ / X</td><td>rotate ↻</td></tr>
+        <tr><td>Z</td><td>rotate ↺</td></tr>
+        <tr><td>A</td><td>rotate 180</td></tr>
+        <tr><td>C / shift</td><td>hold</td></tr>
+        <tr><td>P / esc</td><td>pause</td></tr>
+        <tr><td>M</td><td>mute</td></tr>
+        <tr><td>R</td><td>restart</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Center: playfield -->
+  <section class="center">
+    <div id="board-wrap">
+      <canvas id="board" width="300" height="600"></canvas>
+      <canvas id="fx" width="300" height="600"></canvas>
+      <div id="callout"></div>
+      <div id="overlay">
+        <div id="overlay-content">
+          <h1 class="logo"><span>T</span><span>E</span><span>T</span><span>R</span><span>I</span><span>S</span></h1>
+          <p id="overlay-msg">Press <b>Enter</b> to play</p>
+          <p class="overlay-sub" id="overlay-sub"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right column: next queue -->
+  <section class="side right">
+    <div class="panel">
+      <h2>Next</h2>
+      <canvas id="next" width="120" height="330"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Sound</h2>
+      <button id="mute-btn" class="toggle" aria-pressed="false">♪ on</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Touch controls (shown on touch devices) -->
+<div id="touch-bar">
+  <button data-act="left">◀</button>
+  <button data-act="rotate">⟳</button>
+  <button data-act="right">▶</button>
+  <button data-act="down">▼</button>
+  <button data-act="drop">⤓</button>
+  <button data-act="hold">H</button>
+</div>
+
+<script src="js/pieces.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
